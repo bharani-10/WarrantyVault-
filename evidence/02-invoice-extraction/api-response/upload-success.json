@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "message": "Invoice uploaded successfully",
+  "invoicePath": "/path/to/server/uploads/a1b2c3d4e5f6.pdf"
+}

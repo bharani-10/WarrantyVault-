@@ -1,0 +1,25 @@
+Example Product document structure after invoice upload (based on server/models/Product.js schema — capture a real sanitized document from MongoDB Compass during manual verification; do not treat this example as captured evidence):
+
+{
+  "_id": "ObjectId(...)",
+  "userId": "ObjectId(...)",
+  "productName": "Example Product",
+  "brand": "Example Brand",
+  "category": "Electronics",
+  "purchaseDate": "2025-01-15T00:00:00.000Z",
+  "warrantyDuration": 12,
+  "warrantyExpiryDate": "2026-01-15T00:00:00.000Z",
+  "purchasePrice": 499.99,
+  "serialNumber": "",
+  "description": "",
+  "productImagePath": "",
+  "invoicePath": "<absolute server path>/uploads/<random>.pdf",
+  "createdAt": "2025-01-15T10:00:00.000Z",
+  "updatedAt": "2025-01-15T10:00:00.000Z",
+  "__v": 0
+}
+
+Verification query (MongoDB Compass / mongosh):
+db.products.findOne({ _id: ObjectId("<productId>") })
+
+Confirm: invoicePath is non-empty after upload; file exists at that path under server/uploads/.
