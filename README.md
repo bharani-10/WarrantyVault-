@@ -78,7 +78,7 @@ flowchart LR
 
 ## Project Folder Structure
 
-This tree describes the application files tracked in the repository; dependency folders and generated build output are omitted.
+This tree describes the application files tracked in the repository; dependency folders and generated build output are omitted. Assessment evidence lives under `evidence/` (see [Evidence and Testing](#evidence-and-testing)) and two report-generator scripts (`scripts-generate-code0-report.cjs`, `scripts-update-readme.cjs`) are kept at the repo root.
 
 ```text
 WarrantyVault/
@@ -96,9 +96,15 @@ WarrantyVault/
 │   ├── package-lock.json
 │   ├── vite.config.js
 │   ├── public/
-│   │   └── favicon.svg
+│   │   ├── favicon.svg
+│   │   └── icons.svg
 │   └── src/
+│       ├── App.css
 │       ├── App.jsx
+│       ├── assets/
+│       │   ├── hero.png
+│       │   ├── react.svg
+│       │   └── vite.svg
 │       ├── index.css
 │       ├── main.jsx
 │       ├── components/
@@ -201,15 +207,13 @@ No screenshot files are currently tracked in the repository. Add genuine capture
 
 - Node.js and npm. The inspected environment used Node.js 26.15.0 and npm 11.21.3; no minimum engine range is specified in `package.json`.
 - MongoDB locally or a MongoDB Atlas database URI. For Atlas, allow the development machine's IP in Network Access.
-- A GitHub repository URL to clone. No Git remote was configured in this workspace at inspection time.
+- Git (to clone) and a MongoDB connection. Public repository: https://github.com/bharani-10/WarrantyVault-
 
 ### Clone and install
 
-Replace the placeholder with the actual repository URL after it has been published:
-
 ```powershell
-git clone <your-public-repository-url>
-cd WarrantyVault
+git clone https://github.com/bharani-10/WarrantyVault-.git
+cd WarrantyVault-
 npm run install:all
 ```
 
@@ -346,7 +350,9 @@ The supplied sample dates calculate to 6 Active, 2 Expiring Soon, and 2 Expired 
 
 ## Deployment and Submission Links
 
-No deployment manifest, hosted application URL, or Git remote was configured in the inspected repository. The application is currently documented for local development only. Add the public repository URL and a real deployed demonstration URL here after publishing/deploying them; do not use placeholder URLs as submission links.
+Public repository: https://github.com/bharani-10/WarrantyVault- (branch `master`).
+
+No deployment manifest or hosted application URL is configured yet. The application is currently documented for local development only. Add a real deployed demonstration URL here only after deploying it; do not use placeholder URLs as submission links.
 
 ## Code0 AI Development Experience
 
@@ -384,11 +390,11 @@ Testing detail: [`evidence/07-testing/test-results.md`](evidence/07-testing/test
 - Warranty notifications are generated when `GET /api/notifications` is requested; there is no scheduled worker, email, or SMS delivery.
 - Uploads use local storage. Product image files can be uploaded but there is no route/UI to view them; invoices have authenticated download support.
 - Warranty claims, claim management, maintenance reminders, invoice extraction, and warranty-plan renewal are not implemented.
-- No screenshots, public GitHub remote, or hosted application URL are present in the inspected repository.
+- No UI screenshots are tracked yet (capture list: `evidence/MANUAL-SCREENSHOT-CHECKLIST.md`). The public GitHub repository exists (see Deployment and Submission Links), but there is no hosted demo URL.
 
 ## Future Enhancements
 
-These are ideas only and are not implemented: add automated API/UI tests; add claim records and claim-state workflows; schedule maintenance and warranty reminders; add invoice OCR; add a background notification worker and optional email integration; move file storage to a cloud object store; provide authenticated product-image access; and deploy the app with a public repository/demo link.
+These are ideas only and are not implemented: add automated API/UI tests; add claim records and claim-state workflows; schedule maintenance and warranty reminders; add invoice OCR; add a background notification worker and optional email integration; move file storage to a cloud object store; provide authenticated product-image access; and deploy the app with a hosted demo link.
 
 ## Learning Outcomes
 
