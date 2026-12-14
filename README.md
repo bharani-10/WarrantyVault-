@@ -78,7 +78,7 @@ flowchart LR
 
 ## Project Folder Structure
 
-This tree describes the application files tracked in the repository; dependency folders and generated build output are omitted. Assessment evidence lives under `evidence/` (see [Evidence and Testing](#evidence-and-testing)) and two report-generator scripts (`scripts-generate-code0-report.cjs`, `scripts-update-readme.cjs`) are kept at the repo root.
+This tree describes the application files tracked in the repository; dependency folders and generated build output are omitted.
 
 ```text
 WarrantyVault/
@@ -96,15 +96,9 @@ WarrantyVault/
 │   ├── package-lock.json
 │   ├── vite.config.js
 │   ├── public/
-│   │   ├── favicon.svg
-│   │   └── icons.svg
+│   │   └── favicon.svg
 │   └── src/
-│       ├── App.css
 │       ├── App.jsx
-│       ├── assets/
-│       │   ├── hero.png
-│       │   ├── react.svg
-│       │   └── vite.svg
 │       ├── index.css
 │       ├── main.jsx
 │       ├── components/
@@ -207,13 +201,15 @@ No screenshot files are currently tracked in the repository. Add genuine capture
 
 - Node.js and npm. The inspected environment used Node.js 26.15.0 and npm 11.21.3; no minimum engine range is specified in `package.json`.
 - MongoDB locally or a MongoDB Atlas database URI. For Atlas, allow the development machine's IP in Network Access.
-- Git (to clone) and a MongoDB connection. Public repository: https://github.com/bharani-10/WarrantyVault-
+- A GitHub repository URL to clone. No Git remote was configured in this workspace at inspection time.
 
 ### Clone and install
 
+Replace the placeholder with the actual repository URL after it has been published:
+
 ```powershell
-git clone https://github.com/bharani-10/WarrantyVault-.git
-cd WarrantyVault-
+git clone <your-public-repository-url>
+cd WarrantyVault
 npm run install:all
 ```
 
@@ -350,25 +346,22 @@ The supplied sample dates calculate to 6 Active, 2 Expiring Soon, and 2 Expired 
 
 ## Deployment and Submission Links
 
-Public repository: https://github.com/bharani-10/WarrantyVault- (branch `master`).
-
-No deployment manifest or hosted application URL is configured yet. The application is currently documented for local development only. Add a real deployed demonstration URL here only after deploying it; do not use placeholder URLs as submission links.
+No deployment manifest, hosted application URL, or Git remote was configured in the inspected repository. The application is currently documented for local development only. Add the public repository URL and a real deployed demonstration URL here after publishing/deploying them; do not use placeholder URLs as submission links.
 
 ## Code0 AI Development Experience
 
-The Code0 VS Code extension was used during the Phase 7 evidence work on this project (2026-12-14). Code0 inspected the existing MERN codebase — models, routes, controllers, services, middleware, and React pages — and produced the verified evidence package under [`evidence/`](evidence/EVIDENCE-INDEX.md) plus the five activity reports below. Where functionality was missing or partial (invoice OCR extraction, warranty claims, a 15-day alert milestone, a background scheduler, expenditure analytics), that is reported honestly rather than presented as completed.
-
-Full downloadable report: [`evidence/08-code0-activity/Code0-Development-Activity-Reports.docx`](evidence/08-code0-activity/Code0-Development-Activity-Reports.docx) (generated from the Markdown reports in the same folder).
+The project author reports using the Code0 VS Code extension during development. The inspected source tree and available development record do not include Code0 prompts/session logs, so task-specific assistance and independent checks cannot be reconstructed reliably here. Complete the table below using actual Code0 sessions before submission. Do not list warranty claims, maintenance reminders, OCR, or other unimplemented work as completed outcomes.
 
 ## Specific Code0 Development Activities
 
 | No. | Development Activity | How Code0 Helped | Independent Verification | Final Outcome |
 |---|---|---|---|---|
-| 1 | [AI-Assisted Invoice Data Extraction](evidence/08-code0-activity/task-1-invoice-extraction.md) — inspect invoice upload/validation/storage flow | Reviewed `productController.js` (upload/download), `upload.js` (PDF/JPG/PNG, 5 MB), `Product.invoicePath`, `ProductForm`/`ProductDetails` UI; confirmed Multer-based upload with MIME+extension checks | Syntax-checked `productController.js`/`upload.js`; traced `POST`/`GET /api/products/:id/invoice`; confirmed paths stored in MongoDB | Invoice file upload verified working; **no AI/OCR extraction exists** (manual entry only) — documented in [`evidence/02-invoice-extraction/`](evidence/02-invoice-extraction/README.md) |
-| 2 | [Warranty Claim Management](evidence/08-code0-activity/task-2-warranty-claims.md) — check for any claim functionality | Searched all routes, controllers, models, `server.js` mounts, and client pages for claim code | Grep for “claim” across server/client; reviewed all 4 models (User, Product, ServiceHistory, Notification) | **Not implemented** — no claim endpoints, model, or UI; recorded as missing in [`evidence/03-warranty-claims/`](evidence/03-warranty-claims/README.md) |
-| 3 | [Smart Warranty Expiry Alerts](evidence/08-code0-activity/task-3-warranty-alerts.md) — verify 30/15/7-day + expired alert coverage | Reviewed `notificationService.generateNotifications`, Notification enum/index, notification routes/controllers, scheduler presence in `server.js` | Searched for `expiring_15`/`cron`/`setInterval` (absent); verified `{userId,eventKey}` unique index anti-duplicate logic | 30-day, 7-day and expired alerts implemented **on-demand only**; 15-day milestone and scheduled job missing — see [`evidence/04-warranty-alerts/`](evidence/04-warranty-alerts/README.md) |
-| 4 | [Product Maintenance and Service Reminders](evidence/08-code0-activity/task-4-maintenance.md) — verify service-history CRUD completeness | Reviewed `serviceController` CRUD, `serviceRoutes`, `ServiceHistory` model, `ServiceHistory.jsx` + `ProductDetails` UI flows | Syntax-checked `serviceController.js`; traced GET/POST/PUT/DELETE service endpoints and user-scoping | Service-record CRUD with cost + MongoDB persistence verified; no forward maintenance scheduling/reminder notifications — see [`evidence/05-maintenance/`](evidence/05-maintenance/README.md) |
-| 5 | [Advanced Warranty Analytics Dashboard](evidence/08-code0-activity/task-5-analytics.md) — verify dashboard data is DB-derived, not hardcoded | Reviewed `dashboardController.stats/recentProducts/expiringProducts`, dashboard routes, and `Dashboard.jsx` Recharts wiring | Syntax-checked `dashboardController.js`; traced `Product.find({userId})` counts; cross-checked `TESTING.md` live totals (11 products: 7 Active / 2 Expiring Soon / 2 Expired) | Product/warranty/category counts verified from MongoDB; expenditure, average price and monthly trends **not implemented** — see [`evidence/06-analytics/`](evidence/06-analytics/README.md) |
+| 1 | Add details from an actual Code0 session | Record the actual assistance | Record checks actually run | Record the verified outcome |
+| 2 | Add details from an actual Code0 session | Record the actual assistance | Record checks actually run | Record the verified outcome |
+| 3 | Add details from an actual Code0 session | Record the actual assistance | Record checks actually run | Record the verified outcome |
+| 4 (optional) | Add only if supported by an actual session | Record the actual assistance | Record checks actually run | Record the verified outcome |
+| 5 (optional) | Add only if supported by an actual session | Record the actual assistance | Record checks actually run | Record the verified outcome |
+
 ## Evidence and Testing
 
 Full traceability for the assessment is in [`evidence/EVIDENCE-INDEX.md`](evidence/EVIDENCE-INDEX.md): every requirement maps to its implementation location, API/database evidence, screenshot status, and honest test result. Screenshots are **Pending Capture** — the exact filenames and capture steps are in [`evidence/MANUAL-SCREENSHOT-CHECKLIST.md`](evidence/MANUAL-SCREENSHOT-CHECKLIST.md); nothing is fabricated.
@@ -390,11 +383,31 @@ Testing detail: [`evidence/07-testing/test-results.md`](evidence/07-testing/test
 - Warranty notifications are generated when `GET /api/notifications` is requested; there is no scheduled worker, email, or SMS delivery.
 - Uploads use local storage. Product image files can be uploaded but there is no route/UI to view them; invoices have authenticated download support.
 - Warranty claims, claim management, maintenance reminders, invoice extraction, and warranty-plan renewal are not implemented.
-- No UI screenshots are tracked yet (capture list: `evidence/MANUAL-SCREENSHOT-CHECKLIST.md`). The public GitHub repository exists (see Deployment and Submission Links), but there is no hosted demo URL.
+- No screenshots, public GitHub remote, or hosted application URL are present in the inspected repository.
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/image1.png)
+
+### Product Management
+![Products](screenshots/image2.png)
+
+### Warranty Tracker
+![Warranty Tracker](screenshots/image3.png)
+
+### Service History
+![Service History](screenshots/image4.png)
+
+### Notifications
+![Notifications](screenshots/image5.png)
+
+### Profile
+![Profile](screenshots/image6.png)
 
 ## Future Enhancements
 
-These are ideas only and are not implemented: add automated API/UI tests; add claim records and claim-state workflows; schedule maintenance and warranty reminders; add invoice OCR; add a background notification worker and optional email integration; move file storage to a cloud object store; provide authenticated product-image access; and deploy the app with a hosted demo link.
+These are ideas only and are not implemented: add automated API/UI tests; add claim records and claim-state workflows; schedule maintenance and warranty reminders; add invoice OCR; add a background notification worker and optional email integration; move file storage to a cloud object store; provide authenticated product-image access; and deploy the app with a public repository/demo link.
 
 ## Learning Outcomes
 
